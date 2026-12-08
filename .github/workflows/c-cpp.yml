@@ -13,3 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile
         run: g++ -std=c++11 -Wall -Wextra -pedantic main.cpp -o personality-test
+      - name: Run a short quiz
+        run: |
+          printf '1\n4\n1\n0\n' | ./personality-test > output.txt
+          grep -q 'Welcome to the Personality Quiz' output.txt
+          grep -q 'Goodbye' output.txt
